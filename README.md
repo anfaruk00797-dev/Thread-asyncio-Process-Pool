@@ -1,85 +1,79 @@
-# File Compression Simulator (Thread, Asyncio, Process Pool)
+# Python Concurrency Examples (Thread, Asyncio, Process Pool)
+
 คำอธิบายโครงงาน
 
-งานนี้จัfเพื่อทดลองและทำความเข้าใจการทำงานของการประมวลผลแบบทำงานพร้อมกัน (Concurrency) ในภาษา Python โดยเปรียบเทียบ 3 วิธี ได้แก่
+# โครงงานนี้จัดทำขึ้นเพื่อทดลองและทำความเข้าใจการทำงานของ Concurrency ในภาษา Python โดยใช้เทคนิค 3 แบบ ได้แก่
 
--Thread
+Thread
 
--Asyncio
+Asyncio
 
--Process Pool
+Process Pool
 
-โปรแกรมจำลองการบีบอัดไฟล์จำนวน 5 ไฟล์ โดยกำหนดให้แต่ละไฟล์ใช้เวลา 2 วินาที (จำลองเวลาในการทำงาน)
+แต่ละโปรแกรมเป็นตัวอย่างขนาดเล็ก เพื่อแสดงให้เห็นว่าแต่ละเทคนิคเหมาะกับงานประเภทใด
 
-โครงสร้างไฟล์
+รายละเอียดแต่ละโปรแกรม
+1) thread_download.py (Thread)
 
-ในโปรเจกต์ประกอบด้วยไฟล์ดังนี้
-
-sequential_compression.py
-
-thread_compression.py
-
-asyncio_compression.py
-
-process_pool_compression.py
-
-แต่ละไฟล์เป็นการทดลองคนละรูปแบบ
-
-1) Sequential Version
-
-ทำงานแบบปกติ คือประมวลผลทีละไฟล์ตามลำดับ
-
-เวลาที่ใช้ประมาณ 10 วินาที
-(5 ไฟล์ × 2 วินาที)
-
-2) Thread Version
-
+จำลองการดาวน์โหลดไฟล์หลายไฟล์พร้อมกัน
 ใช้ threading.Thread
 
-สามารถทำงานหลายไฟล์พร้อมกันได้
+ลักษณะงาน:
 
-เวลาที่ใช้ประมาณ 2 วินาที
+เป็นงานประเภท I/O-bound (มีการรอเวลา)
 
-เหมาะกับงานที่รอ I/O เช่น อ่านไฟล์ หรือรอข้อมูลจากเครือข่าย
+ใช้ time.sleep() จำลองการดาวน์โหลด
 
-3) Asyncio Version
+จุดประสงค์:
+แสดงให้เห็นว่า Thread เหมาะกับงานที่มีการรอ เช่น อ่านไฟล์ หรือรอเครือข่าย
 
-ใช้ async และ await
+รันด้วยคำสั่ง:
 
-จัดการงานหลายงานผ่าน event loop
+python thread_download.py
+2) asyncio_order.py (Asyncio)
 
-เวลาที่ใช้ประมาณ 2 วินาที
+จำลองการเตรียมอาหารหลายโต๊ะพร้อมกัน
+ใช้ async / await และ asyncio.gather()
 
-เหมาะกับงานที่เป็น asynchronous เช่น งานที่ต้องรอการตอบกลับ
+ลักษณะงาน:
 
-4) Process Pool Version
+เป็นงานแบบ asynchronous
 
+ใช้ asyncio.sleep() จำลองเวลาเตรียมอาหาร
+
+จุดประสงค์:
+แสดงให้เห็นการทำงานของ event loop และการจัดการงานหลายงานพร้อมกันด้วย asyncio
+
+รันด้วยคำสั่ง:
+
+python asyncio_order.py
+3) process_prime.py (Process Pool)
+
+คำนวณจำนวนเฉพาะในช่วงตัวเลขขนาดใหญ่
 ใช้ concurrent.futures.ProcessPoolExecutor
 
-แยกการทำงานเป็นหลาย Process
+ลักษณะงาน:
 
-เวลาที่ใช้ประมาณ 2 วินาที
+เป็นงานประเภท CPU-bound (คำนวณหนัก)
 
-เหมาะกับงานที่ใช้ CPU หนัก ๆ เพราะสามารถใช้หลาย core ได้
+แบ่งช่วงตัวเลขให้หลาย process ทำงานพร้อมกัน
 
-วิธีรันโปรแกรม
+จุดประสงค์:
+แสดงให้เห็นว่า Process Pool เหมาะกับงานที่ใช้ CPU มาก และสามารถใช้หลาย core ได้
 
-Sequential:
-python sequential_compression.py
+รันด้วยคำสั่ง:
 
-Thread:
-python thread_compression.py
-
-Asyncio:
-python asyncio_compression.py
-
-Process Pool:
-python process_pool_compression.py
+python process_prime.py
+สรุปความแตกต่าง
+เทคนิค	เหมาะกับงานประเภท
+Thread	I/O-bound
+Asyncio	Asynchronous I/O
+Process Pool	CPU-bound
 
 # สิ่งที่ได้เรียนรู้
 
 เข้าใจความแตกต่างของ Thread, Asyncio และ Process Pool
 
-เห็นผลของการทำงานแบบพร้อมกันต่อเวลาในการประมวลผล
+เห็นผลของการทำงานแบบ Concurrency ต่อเวลาในการประมวลผล
 
-รู้ว่าแต่ละวิธีเหมาะกับงานประเภทใด
+เข้าใจว่าแต่ละเทคนิคเหมาะกับงานคนละประเภท
